@@ -37,6 +37,18 @@ in
         description = "The root path of all generated applications in the repository.";
       };
     };
+    kube = {
+      configPath = mkOption {
+        type = types.str;
+        default = "";
+        description = "The kubeconfig path to use for direct applying manifests.";
+      };
+      context = mkOption {
+        type = types.str;
+        default = "";
+        description = "The kube context to use for direct applying manifests. If not set, the current context in the kubeconfig will be used.";
+      };
+    };
 
     build = {
       revision = mkOption {

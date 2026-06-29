@@ -174,6 +174,14 @@ let
     #!/usr/bin/env bash
     set -eo pipefail
 
+    ${lib.optionalString (
+      config.nixidy.kube.configPath != ""
+    ) "export KUBECONFIG=${config.nixidy.kube.configPath}"}
+
+    ${lib.optionalString (
+      config.nixidy.kube.context != ""
+    ) "${pkgs.kubectl}/bin/kubectl config use-context ${config.nixidy.kube.context}"}
+
     ${applyPostProcessNotice}
 
     ${applyClass "crds" {
